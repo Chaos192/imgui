@@ -1274,6 +1274,8 @@ bool ImGui::Checkbox(const char* label, bool* v)
     {
         RenderNavCursor(total_bb, id);
         RenderFrame(check_bb.Min, check_bb.Max, GetColorU32((held && hovered) ? ImGuiCol_FrameBgActive : hovered ? ImGuiCol_FrameBgHovered : ImGuiCol_FrameBg), true, style.FrameRounding);
+        // [Draxor] An outline: with a frame colour close to the window's, a box without its mark could hardly be seen
+        window->DrawList->AddRect(check_bb.Min, check_bb.Max, GetColorU32(ImGuiCol_Text, 0.35f), style.FrameRounding, ImDrawFlags_None, ImMax(1.0f, IM_TRUNC(square_sz / 18.0f)));
         ImU32 check_col = GetColorU32(ImGuiCol_CheckMark);
         if (mixed_value)
         {

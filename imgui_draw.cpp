@@ -5462,6 +5462,10 @@ const char* ImFontCalcWordWrapPositionEx(ImFont* font, float size, const char* t
 
             // Allow wrapping after punctuation.
             inside_word = (c != '.' && c != ',' && c != ';' && c != '!' && c != '?' && c != '\"' && c != 0x3001 && c != 0x3002);
+
+            // [Draxor] ... but not inside of it: "Add Package..." stays whole, and so does "?!"
+            if (!inside_word && next_s < text_end && (*next_s == '.' || *next_s == ',' || *next_s == ';' || *next_s == '!' || *next_s == '?' || *next_s == '\"'))
+                inside_word = true;
         }
 
         // We ignore blank width at the end of the line (they can be skipped)
